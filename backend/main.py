@@ -14,7 +14,7 @@ load_dotenv(Path(__file__).parent / ".env")   # before LangChain loads, so LangS
 if not os.getenv("LANGSMITH_API_KEY"):
     os.environ["LANGSMITH_TRACING"] = "false"
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from langgraph.types import Command
@@ -116,7 +116,8 @@ def run(interview_id: str, payload, expect: str | None = None):
 
 
 @app.get("/api/config")
-def get_config():
+def get_config(response: Response):
+    response.headers["Access-Control-Allow-Origin"] = "*"   # lets docs/index.html see that the server is awake
     return {"live": LIVE, "tracing": TRACING, "sampleJob": SAMPLE_JOB, "sampleAnswers": SAMPLE_ANSWERS}
 
 
