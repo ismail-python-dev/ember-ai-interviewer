@@ -1,0 +1,20 @@
+# Free hosting on Render. Keys are typed into Render's dashboard, never stored here.
+services:
+  - type: web
+    name: ember-ai-interviewer
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_ENDPOINT
+        sync: false
+      - key: LANGSMITH_TRACING
+        value: "true"
+      - key: LANGSMITH_PROJECT
+        value: ember
+      - key: MAX_LIVE_INTERVIEWS_PER_DAY
+        value: "10"
