@@ -3,6 +3,8 @@
 An AI interviewer that shows the evidence behind every score and leaves the decision to a person.
 Built with LangGraph, LangChain, LangSmith, Gemini, FastAPI, React and Three.js.
 
+**[Try it live](https://ember-ai-interviewer.onrender.com)**. No keys or account needed. The first load can take about a minute while the free server wakes up.
+
 ![An answer breaking into sparks and being sorted into five lines while EmberAI thinks](docs/thinking.png)
 
 ![The report, with the words behind a score highlighted](docs/report.png)
