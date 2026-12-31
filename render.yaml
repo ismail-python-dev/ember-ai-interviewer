@@ -4,17 +4,10 @@ services:
     name: ember-ai-interviewer
     runtime: docker
     plan: free
+    region: singapore
     healthCheckPath: /api/config
     envVars:
       - key: GOOGLE_API_KEY
         sync: false
-      - key: LANGSMITH_API_KEY
-        sync: false
-      - key: LANGSMITH_ENDPOINT
-        sync: false
-      - key: LANGSMITH_TRACING
-        value: "true"
-      - key: LANGSMITH_PROJECT
-        value: ember
       - key: MAX_LIVE_INTERVIEWS_PER_DAY
         value: "10"
