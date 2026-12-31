@@ -65,7 +65,3 @@ The free plan sleeps when unused, so the first visit can take about a minute, an
 ## Next
 
 Score the same answer under different names and in simpler English, and measure whether the result changes.
-
-## How it was built
-
-Built with Claude Code as an AI coding assistant.
