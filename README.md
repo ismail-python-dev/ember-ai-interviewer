@@ -67,18 +67,3 @@ A new Gemini key can take about a minute to start working. Usage limits depend o
 Keep `backend/.env` private. Git already ignores it.
 
 Tests: `cd backend`, `pip install -r requirements-dev.txt`, then `python -m pytest`.
-
-## Host it
-
-`render.yaml` and `Dockerfile` are set up for Render's free plan. Create a Blueprint from this repository and enter the keys when asked.
-The free plan sleeps when unused, so the first visit can take about a minute, and restarts clear any interview in progress.
-
-## Limits
-
-- Scores have not been tested for bias or consistency. Do not use this to make real hiring decisions.
-- Interviews are kept in memory and are lost when the server restarts. A database checkpointer would fix that.
-- There are no accounts. Anyone who can open the page can use it, up to a daily limit.
-
-## Next
-
-Score the same answer under different names and in simpler English, and measure whether the result changes.
