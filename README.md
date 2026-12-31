@@ -47,7 +47,24 @@ graph LR
 Needs Python 3.11+ and Node 22+. On Windows, run `./start.ps1`, then open http://127.0.0.1:8000.
 
 The sample interview needs no keys. Its answers and scores are written in advance, but it runs through the real graph.
-For live interviews, copy `backend/.env.example` to `backend/.env`, add your keys and restart.
+For live interviews, add your own keys as shown below.
+
+### Get your own keys
+
+1. **Gemini (required for live interviews).** Open [Google AI Studio](https://aistudio.google.com/apikey) and sign in with a Google account. New users may already have a key there. If not, click **Create API key**. Copy the key.
+2. **LangSmith (optional, records each step so you can inspect it).** Create a free account at [smith.langchain.com](https://smith.langchain.com), open **Settings > API Keys** and click **Create API Key**. Copy it straight away, because it is shown only once.
+3. Copy `backend/.env.example` to `backend/.env` and fill in these lines. Leave the LangSmith one empty if you skipped it.
+
+   ```
+   GOOGLE_API_KEY=your-gemini-key
+   LANGSMITH_API_KEY=your-langsmith-key
+   ```
+
+4. Restart the app. You can now paste a job description and start a live interview.
+
+If your LangSmith account is outside the default US region, also set `LANGSMITH_ENDPOINT`. Example addresses are in `backend/.env.example`.
+A new Gemini key can take about a minute to start working. Usage limits depend on your own accounts.
+Keep `backend/.env` private. Git already ignores it.
 
 Tests: `cd backend`, `pip install -r requirements-dev.txt`, then `python -m pytest`.
 
